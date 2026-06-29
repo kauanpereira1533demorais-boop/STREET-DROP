@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREET DROP | Official Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #0b0b12;
+            --purple: #9333ea;
+            --white: #ffffff;
+            --card: #141420;
+            --muted: #64748b;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .top-bar {
+            background-color: var(--purple);
+            text-align: center;
+            padding: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header {
+            background-color: #000000;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--purple);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-right a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .cart {
+            border: 1px solid var(--purple);
+            padding: 6px 12px;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+
+        .cart:hover {
+            background-color: var(--purple);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=1200') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            color: #e2e8f0;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--purple);
+            color: var(--white);
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin: 60px 0 30px;
+            letter-spacing: 1px;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 0 5%;
+        }
+
+        .cat-card {
+            background-color: var(--card);
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #1e1e2f;
+            transition: border-color 0.2s;
+        }
+
+        .cat-card:hover {
+            border-color: var(--purple);
+        }
+
+        .cat-card h3 {
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 0 5% 80px;
+        }
+
+        .prod-placeholder {
+            background-color: var(--card);
+            border: 1px solid #1e1e2f;
+            height: 340px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .prod-placeholder span {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #000000;
+            padding: 50px 5% 30px;
+            border-top: 1px solid #1e1e2f;
+            font-size: 0.8rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            text-transform: uppercase;
+            color: var(--purple);
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #334155;
+            padding-top: 20px;
+            border-top: 1px solid #1e1e2f;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav ul { gap: 15px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Drop inicial em breve</div>
+
+    <header>
+        <div class="logo">Street<span>Drop</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Shapes</a></li>
+                <li><a href="#">Trucks</a></li>
+                <li><a href="#">Rodas</a></li>
+                <li><a href="#">Roupas</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <a href="#">Conta</a>
+            <a href="#" class="cart">Carrinho (0)</a>
+        </div>
+    </header>
+
+    <!-- HERO COM O TEXTO ATUALIZADO -->
+    <section class="hero">
+        <h1>STREET<span>DROP</span></h1>
+        <p>Aí rapaziada, suave? Essa é a minha nova loja. Daqui uns anos vamos ter vários produtos exclusivos tipo no futuro, sabe? O projeto tá só começando, dá uma olhada no plano.</p>
+        <a href="#produtos" class="btn">Ver Novidades</a>
+    </section>
+
+    <section>
+        <h2 class="section-title">Categorias</h2>
+        <div class="cat-grid">
+            <div class="cat-card"><h3>Shapes</h3></div>
+            <div class="cat-card"><h3>Trucks</h3></div>
+            <div class="cat-card"><h3>Rodas</h3></div>
+            <div class="cat-card"><h3>Roupas</h3></div>
+        </div>
+    </section>
+
+    <section id="produtos">
+        <h2 class="section-title">Lançamentos</h2>
+        <div class="prod-grid">
+            <div class="prod-placeholder"><span>🛹</span>001 / Em breve</div>
+            <div class="prod-placeholder"><span>🛹</span>002 / Em breve</div>
+            <div class="prod-placeholder"><span>👕</span>003 / Em breve</div>
+            <div class="prod-placeholder"><span>🛹</span>004 / Em breve</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Marca</h4>
+                <ul>
+                    <li><a href="#">Sobre nós</a></li>
+                    <li><a href="#">Garantia</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Envios</a></li>
+                    <li><a href="#">Trocas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="#">WhatsApp</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 STREET DROP. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
